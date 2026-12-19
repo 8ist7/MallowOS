@@ -1,0 +1,17 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.eightist7</groupId>
+  <artifactId>mobile-tests</artifactId>
+  <version>0.1.0</version>
+  <repositories>
+    <repository><id>central</id><url>https://repo.maven.apache.org/maven2</url></repository>
+    <repository><id>google</id><url>https://dl.google.com/dl/android/maven2/</url></repository>
+  </repositories>
+  <dependencies>
+    <dependency>
+      <groupId>org.robolectric</groupId><artifactId>robolectric</artifactId><version>4.14.1</version>
+      <exclusions><exclusion><groupId>org.robolectric</groupId><artifactId>nativeruntime-dist-compat</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version></dependency>
+  </dependencies>
+</project>
