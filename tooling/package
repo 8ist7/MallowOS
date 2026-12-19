@@ -1,0 +1,48 @@
+#!/bin/bash
+set -eu
+umask 022
+export SOURCE_DATE_EPOCH=1767225600
+mkdir -p releases
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for app in notes welcome; do
+ name=mallow-$app
+ d=$tmp/$name
+ mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
+ install -Dm755 apps/$app.py "$d/usr/bin/$name"
+ install -Dm644 LICENSE "$d/usr/share/doc/$name/copyright"
+ install -Dm644 branding/mark.svg "$d/usr/share/icons/hicolor/scalable/apps/$name.svg"
+ cat > "$d/DEBIAN/control" <<END
+Package: $name
+Version: 0.3.1~alpha4
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: MallowOS Developers <maintainers@mallow.invalid>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Description: Mallow ${app^} for the Linux desktop
+END
+ cat > "$d/usr/share/applications/$name.desktop" <<END
+[Desktop Entry]
+Type=Application
+Name=Mallow ${app^}
+Exec=$name
+Icon=$name
+Categories=Utility;
+Terminal=false
+END
+ if [ "$app" = welcome ]; then
+  install -Dm644 branding/dawn.svg "$d/usr/share/backgrounds/mallow/dawn.svg"
+  mkdir -p "$d/etc/xdg/autostart" "$d/usr/share/glib-2.0/schemas"
+  sed 's/^Exec=.*/Exec=mallow-welcome --first-run/' "$d/usr/share/applications/$name.desktop" > "$d/etc/xdg/autostart/$name.desktop"
+  cat > "$d/usr/share/glib-2.0/schemas/95_mallow.gschema.override" <<END
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/mallow/dawn.svg'
+picture-uri-dark='file:///usr/share/backgrounds/mallow/dawn.svg'
+picture-options='zoom'
+END
+ fi
+ dpkg-deb --root-owner-group -b "$d" releases/
+done
+/usr/bin/python3 tooling/modules
+(cd releases && sha256sum *_0.3.1~alpha4_all.deb > SHA256SUMS)

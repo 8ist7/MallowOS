@@ -1,0 +1,42 @@
+El Torito catalog  : 80  1
+El Torito cat path : /boot.cat
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        1932
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00   7402          81
+El Torito img path :   1  /isolinux.bin
+El Torito img opts :   1  boot-info-table isohybrid-suitable
+El Torito img path :   2  /boot/grub/efi.img
+System area options: 0x00000102
+System area summary: MBR isohybrid cyl-align-on GPT
+ISO image size/512 : 120832
+Partition offset   : 0
+MBR heads per cyl  : 64
+MBR secs per head  : 32
+MBR partition table:   N Status  Type        Start       Blocks
+MBR partition      :   1   0x80  0x00            0       120832
+MBR partition      :   2   0x00  0xef          324         7402
+MBR partition      :   3   0x00  0x01       120832        12288
+MBR partition path :   2  /boot/grub/efi.img
+GPT                :   N  Info
+GPT disk GUID      :      2f5509252f1fd249a34a1f242d656da4
+GPT entry array    :      2  248  overlapping
+GPT lba range      :      64  133120  133183
+GPT partition name :   1  490053004f00480079006200720069006400
+GPT partname local :   1  ISOHybrid
+GPT partition GUID :   1  2f5509252f1fd249a34b1f242d656da4
+GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   1  0x0000000000000001
+GPT start and size :   1  0  120832
+GPT partition name :   2  490053004f004800790062007200690064003100
+GPT partname local :   2  ISOHybrid1
+GPT partition GUID :   2  2f5509252f1fd249a3481f242d656da4
+GPT type GUID      :   2  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   2  0x1000000000000001
+GPT start and size :   2  324  7400
+GPT partition path :   2  /boot/grub/efi.img
+GPT partition name :   3  41007000700065006e006400650064003300
+GPT partname local :   3  Appended3
+GPT partition GUID :   3  2f5509252f1fd249a3491f242d656da4
+GPT type GUID      :   3  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   3  0x0000000000000000
+GPT start and size :   3  120832  12288

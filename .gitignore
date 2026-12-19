@@ -1,0 +1,6 @@
+build.*/
+vm/
+releases/*.deb
+releases/media/
+__pycache__/
+releases/network/

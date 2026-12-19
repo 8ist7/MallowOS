@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+mkdir -p vm
+cd vm
+args=()
+if [ "$1" = live ]; then
+ iso=../releases/media/MallowOS-0.3.1-alpha4-amd64.iso
+ test -s "$iso"
+ test ! -e test.qcow2 || { echo 'Keep the existing VM. Move vm/ aside for a fresh installation.'; exit 1; }
+ cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
+ qemu-img create -f qcow2 test.qcow2 48G
+ args=(-cdrom "$iso" -boot once=d)
+fi
+exec qemu-system-x86_64 -machine q35,accel=kvm:tcg -m 4096 -smp 2 -nic none \
+ -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+ -drive if=pflash,format=raw,file=vars.fd -drive file=test.qcow2,if=virtio,format=qcow2 "${args[@]}"

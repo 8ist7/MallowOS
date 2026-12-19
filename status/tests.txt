@@ -1,0 +1,92 @@
+node tests/search.cjs
+PASS: provider URLs, Unicode encoding, address detection, disallowed input and port bounds
+PASS: submit handler, provider change and blocked script navigation in isolated JS test
+PASS: portable page matches browser search code and integrity policy
+xvfb-run -a /usr/bin/python3 -B -m unittest discover -v
+test_invalid (tests.test_apps.Apps.test_invalid) ... ok
+test_permission (tests.test_apps.Apps.test_permission) ... ok
+test_roundtrip (tests.test_apps.Apps.test_roundtrip) ... ok
+test_welcome (tests.test_apps.Apps.test_welcome) ... ok
+test_bad_uri (tests.test_browser.Browser.test_bad_uri) ... ok
+test_profile (tests.test_browser.Browser.test_profile) ... ok
+test_unsafe_profile (tests.test_browser.Browser.test_unsafe_profile) ... ok
+test_engine_inventory (tests.test_distribution.Distribution.test_engine_inventory) ... ok
+test_independent_file_verifier (tests.test_distribution.Distribution.test_independent_file_verifier) ... ok
+test_roster (tests.test_distribution.Distribution.test_roster) ... ok
+test_play_and_preview (tests.test_more.LocalChecks.test_play_and_preview) ...
+ok
+test_scanner_discovery (tests.test_more.LocalChecks.test_scanner_discovery) ... ok
+test_AI (tests.test_panels.Windows.test_AI) ... ok
+test_API (tests.test_panels.Windows.test_API) ... ok
+test_Auto (tests.test_panels.Windows.test_Auto) ... ok
+test_Backup (tests.test_panels.Windows.test_Backup) ... ok
+test_Beat (tests.test_panels.Windows.test_Beat) ... ok
+test_Board (tests.test_panels.Windows.test_Board) ... ok
+test_Browser (tests.test_panels.Windows.test_Browser) ... ok
+test_Calendar (tests.test_panels.Windows.test_Calendar) ... ok
+test_Capture (tests.test_panels.Windows.test_Capture) ... ok
+test_Cast (tests.test_panels.Windows.test_Cast) ... ok
+test_Chat (tests.test_panels.Windows.test_Chat) ... ok
+test_Code (tests.test_panels.Windows.test_Code) ... ok
+test_Connect (tests.test_panels.Windows.test_Connect) ... ok
+test_Convert (tests.test_panels.Windows.test_Convert) ... ok
+test_DB (tests.test_panels.Windows.test_DB) ... ok
+test_Download (tests.test_panels.Windows.test_Download) ... ok
+test_Drop (tests.test_panels.Windows.test_Drop) ... ok
+test_Explorer (tests.test_panels.Windows.test_Explorer) ... ok
+test_Fix (tests.test_panels.Windows.test_Fix) ... ok
+test_Games (tests.test_panels.Windows.test_Games) ... ok
+test_Lab (tests.test_panels.Windows.test_Lab) ... ok
+test_Mail (tests.test_panels.Windows.test_Mail) ... ok
+test_Meet (tests.test_panels.Windows.test_Meet) ... ok
+test_Monitor (tests.test_panels.Windows.test_Monitor) ... ok
+test_Music (tests.test_panels.Windows.test_Music) ... ok
+test_Office (tests.test_panels.Windows.test_Office) ... ok
+test_PDF (tests.test_panels.Windows.test_PDF) ... ok
+test_Photos (tests.test_panels.Windows.test_Photos) ... ok
+test_Play (tests.test_panels.Windows.test_Play) ... ok
+test_Print (tests.test_panels.Windows.test_Print) ... ok
+test_Privacy (tests.test_panels.Windows.test_Privacy) ... ok
+test_Remote (tests.test_panels.Windows.test_Remote) ... ok
+test_Rescue (tests.test_panels.Windows.test_Rescue) ... ok
+test_Scan (tests.test_panels.Windows.test_Scan) ... ok
+test_Search (tests.test_panels.Windows.test_Search) ... ok
+test_Settings (tests.test_panels.Windows.test_Settings) ... ok
+test_Shield (tests.test_panels.Windows.test_Shield) ... ok
+test_Space (tests.test_panels.Windows.test_Space) ... ok
+test_Store (tests.test_panels.Windows.test_Store) ... ok
+test_Studio (tests.test_panels.Windows.test_Studio) ... ok
+test_Sync (tests.test_panels.Windows.test_Sync) ... ok
+test_Terminal (tests.test_panels.Windows.test_Terminal) ... ok
+test_Translate (tests.test_panels.Windows.test_Translate) ... ok
+test_Undo (tests.test_panels.Windows.test_Undo) ... ok
+test_VM (tests.test_panels.Windows.test_VM) ... ok
+test_Vault (tests.test_panels.Windows.test_Vault) ... ok
+test_Verify (tests.test_panels.Windows.test_Verify) ... ok
+test_Voice (tests.test_panels.Windows.test_Voice) ... ok
+test_Web (tests.test_panels.Windows.test_Web) ... ok
+test_XRay (tests.test_panels.Windows.test_XRay) ... ok
+test_audio (tests.test_suite.Suite.test_audio) ... ok
+test_auto_backup_undo_explorer_rescue_shield (tests.test_suite.Suite.test_auto_backup_undo_explorer_rescue_shield) ... ok
+test_browser_web (tests.test_suite.Suite.test_browser_web) ... ok
+test_calendar_mail (tests.test_suite.Suite.test_calendar_mail) ... ok
+test_capture (tests.test_suite.Suite.test_capture) ... ok
+test_code_lab_db (tests.test_suite.Suite.test_code_lab_db) ... ok
+test_image_search (tests.test_suite.Suite.test_image_search) ... ok
+test_local_diagnostics (tests.test_suite.Suite.test_local_diagnostics) ... ok
+test_network_loopback (tests.test_suite.Suite.test_network_loopback) ... ok
+test_office_board (tests.test_suite.Suite.test_office_board) ... ok
+test_remote_chat_meet (tests.test_suite.Suite.test_remote_chat_meet) ... ok
+test_scan_pdf_print (tests.test_suite.Suite.test_scan_pdf_print) ... ok
+test_sync (tests.test_suite.Suite.test_sync) ... ok
+test_translation (tests.test_suite.Suite.test_translation) ... ok
+test_vault (tests.test_suite.Suite.test_vault) ... ok
+test_verify_drop_space (tests.test_suite.Suite.test_verify_drop_space) ... ok
+test_video (tests.test_suite.Suite.test_video) ... ok
+test_virtual_scanner (tests.test_suite.Suite.test_virtual_scanner) ... ok
+test_vm (tests.test_suite.Suite.test_vm) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 22.137s
+
+OK

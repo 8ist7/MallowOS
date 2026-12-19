@@ -1,0 +1,75 @@
+App,Task,Shared handler,Nonempty returns across all tests,Evidence boundary
+Drop,Calculate SHA-256 before sending,verify,4,Function returned in tests. Check actual operation and UI separately.
+Drop,Send to a previously paired KDE Connect device,send,0,No successful return observed
+Drop,List known device IDs,devices,0,No successful return observed
+PDF,Merge two PDFs in order,merge,2,Function returned in tests. Check actual operation and UI separately.
+Office,Create an OpenDocument text document,document,2,Function returned in tests. Check actual operation and UI separately.
+Notes,GTK editor,notes.py,,See tests/test_apps.py
+Mail,Save unsent message with attachment,letter,2,Function returned in tests. Check actual operation and UI separately.
+Calendar,Export all-day event,calendar,2,Function returned in tests. Check actual operation and UI separately.
+Board,Create a titled SVG board from a list,board,2,Function returned in tests. Check actual operation and UI separately.
+Convert,Convert image to PNG,photo,4,Function returned in tests. Check actual operation and UI separately.
+Convert,Extract PCM audio as WAV,voice,3,Function returned in tests. Check actual operation and UI separately.
+Search,Search visible text files in one selected folder,search,2,Function returned in tests. Check actual operation and UI separately.
+Scan,Deskew manually and export grayscale PDF,scan,3,Function returned in tests. Check actual operation and UI separately.
+Scan,List SANE scanners,scanners,1,Function returned in tests. Check actual operation and UI separately.
+Scan,Acquire a page with SANE,acquire,1,Function returned in tests. Check actual operation and UI separately.
+Print,Read CUPS printers and job status,printers,0,No successful return observed
+Print,Generate a printer test page,testpage,2,Function returned in tests. Check actual operation and UI separately.
+Translate,Translate offline with Apertium,translate,3,Function returned in tests. Check actual operation and UI separately.
+Studio,Trim video and export to VP9 WebM,trim,2,Function returned in tests. Check actual operation and UI separately.
+Capture,Capture X11 desktop in 3 seconds,capture,2,Function returned in tests. Check actual operation and UI separately.
+Play,Inspect streams and duration,probe,3,Function returned in tests. Check actual operation and UI separately.
+Play,Play local media in FFplay (Q to stop),play,1,Function returned in tests. Check actual operation and UI separately.
+Music,Build an M3U8 playlist from one folder,playlist,2,Function returned in tests. Check actual operation and UI separately.
+Photos,Export rotated PNG without source metadata,photo,4,Function returned in tests. Check actual operation and UI separately.
+Beat,Render a drum loop as WAV,beat,4,Function returned in tests. Check actual operation and UI separately.
+Voice,Reduce noise and export PCM WAV,voice,3,Function returned in tests. Check actual operation and UI separately.
+Cast,Check available wireless interfaces for Miracast,cast,2,Function returned in tests. Check actual operation and UI separately.
+Games,Search installed desktop games,games,2,Function returned in tests. Check actual operation and UI separately.
+Games,Launch an installed game by exact desktop name,game,0,No successful return observed
+Chat,Check Tox address checksum before adding in qTox,tox,3,Function returned in tests. Check actual operation and UI separately.
+Connect,List known device IDs,devices,0,No successful return observed
+Connect,Check local KDE Connect pairing records,paired,2,Function returned in tests. Check actual operation and UI separately.
+Verify,Create a transfer manifest to verify downloaded files,manifest,2,Function returned in tests. Check actual operation and UI separately.
+Verify,Check a download using a trusted manifest,validate_download,1,Function returned in tests. Check actual operation and UI separately.
+Space,Import a file into local storage,store,2,Function returned in tests. Check actual operation and UI separately.
+Space,Export a selected file,copy,11,Function returned in tests. Check actual operation and UI separately.
+Download,Download without redirects to a new file,download,3,Function returned in tests. Check actual operation and UI separately.
+Meet,Check Tox call contact before adding in qTox,tox,3,Function returned in tests. Check actual operation and UI separately.
+Remote,Create interactive Remmina RDP profile without credentials,remote,2,Function returned in tests. Check actual operation and UI separately.
+Sync,Copy changes and preserve conflicts,sync,5,Function returned in tests. Check actual operation and UI separately.
+Sync,Preview one-way folder sync without deletions,sync,5,Function returned in tests. Check actual operation and UI separately.
+Browser,Firefox profile and search,launch.py and search.js,,See tests/test_browser.py and tests/search.cjs
+Browser,Export a bookmark to browser import HTML,bookmark,2,Legacy panel only
+Code,Check Python syntax without running code,syntax,2,Function returned in tests. Check actual operation and UI separately.
+Terminal,List supported local login shells,shells,2,Function returned in tests. Check actual operation and UI separately.
+Terminal,Start a terminal in the selected folder,terminal,0,No successful return observed
+Lab,Practice permissions on a disposable file,lesson,3,Function returned in tests. Check actual operation and UI separately.
+DB,Import CSV into new SQLite table records,db,2,Function returned in tests. Check actual operation and UI separately.
+Web,Create static HTML starter in selected folder,web,3,Function returned in tests. Check actual operation and UI separately.
+Web,Preview a single HTML page on loopback for 60 seconds,preview,1,Function returned in tests. Check actual operation and UI separately.
+Auto,Preview or execute a verified copy workflow,workflow,3,Function returned in tests. Check actual operation and UI separately.
+API,Send JSON request without redirects,api,4,Function returned in tests. Check actual operation and UI separately.
+XRay,Inspect process tree for current user,processes,2,Function returned in tests. Check actual operation and UI separately.
+AI,Ask local llama.cpp without tools or downloads,ask,0,No successful return observed
+AI,Inspect CPU and available memory for local inference,capacity,2,Function returned in tests. Check actual operation and UI separately.
+VM,Create a new sparse virtual disk,disk,2,Function returned in tests. Check actual operation and UI separately.
+Shield,Compare file with trusted SHA-256,shield,2,Function returned in tests. Check actual operation and UI separately.
+Shield,Check incomplete package installations,audit,2,Function returned in tests. Check actual operation and UI separately.
+Vault,Decrypt to a new file,vault,3,Function returned in tests. Check actual operation and UI separately.
+Vault,Encrypt a small file using Scrypt and AES-GCM,vault,3,Function returned in tests. Check actual operation and UI separately.
+Undo,Snapshot or restore to a new location,copy,11,Function returned in tests. Check actual operation and UI separately.
+Undo,Compare two text configurations,compare,2,Function returned in tests. Check actual operation and UI separately.
+Fix,Audit Debian package state without changes,audit,2,Function returned in tests. Check actual operation and UI separately.
+Fix,Check available storage and memory,monitor,2,Function returned in tests. Check actual operation and UI separately.
+Backup,Verify a backup against its original,verify,4,Function returned in tests. Check actual operation and UI separately.
+Backup,Restore into a new file,copy,11,Function returned in tests. Check actual operation and UI separately.
+Backup,"Create a versioned, verified backup",backup,2,Function returned in tests. Check actual operation and UI separately.
+Monitor,"Read load, memory and disk use",monitor,2,Function returned in tests. Check actual operation and UI separately.
+Privacy,List system and user autostart entries,startup,2,Function returned in tests. Check actual operation and UI separately.
+Store,Search locally installed Debian packages,packages,2,Function returned in tests. Check actual operation and UI separately.
+Settings,Read GNOME interface preferences,settings,2,Function returned in tests. Check actual operation and UI separately.
+Rescue,Recover a readable file to a separate location,copy,11,Function returned in tests. Check actual operation and UI separately.
+Rescue,List block devices without mounting,rescue,2,Function returned in tests. Check actual operation and UI separately.
+Explorer,Copy a file without replacing anything,copy,11,Function returned in tests. Check actual operation and UI separately.

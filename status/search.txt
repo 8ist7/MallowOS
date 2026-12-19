@@ -1,0 +1,5 @@
+PASS: provider URLs, Unicode encoding, address detection, disallowed input and port bounds
+PASS: submit handler, provider change and blocked script navigation in isolated JS test
+PASS: portable page matches browser search code and integrity policy
+QUERY FROM FIREFOX
+q=Mallow+OS+%2B+test

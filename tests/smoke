@@ -1,0 +1,17 @@
+#!/bin/bash
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for file in releases/mallow-*_0.3.1~alpha4_all.deb; do dpkg-deb -x "$file" "$tmp"; done
+export HOME="$tmp" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" PATH="$tmp/usr/bin:$PATH"
+for app in mallow-notes mallow-welcome; do
+ "$app" &
+ pid=$!
+ sleep 2
+ kill -0 "$pid"
+ kill "$pid"
+ wait "$pid" || test $? = 143
+done
+mkdir -p "$tmp/config/mallow"
+touch "$tmp/config/mallow/welcomed"
+timeout 5 mallow-welcome --first-run

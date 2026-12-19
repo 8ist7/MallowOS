@@ -1,0 +1,68 @@
+from pathlib import Path
+import tempfile,subprocess,shutil,os
+version='0.3.1~alpha4'
+base='mallow-runtime'
+def build(d,name,deps,desc):
+    (d/'DEBIAN').mkdir()
+    (d/'DEBIAN/control').write_text(f"""Package: {name}
+Version: {version}
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: MallowOS Developers <maintainers@mallow.invalid>
+Depends: {', '.join(deps)}
+Description: {desc}
+""")
+    f=d/'usr/share/doc'/name/'copyright'
+    f.parent.mkdir(parents=True)
+    shutil.copyfile('LICENSE',f)
+    subprocess.run(['dpkg-deb','--root-owner-group','-b',str(d),'releases/'],check=True,stdout=subprocess.DEVNULL)
+with tempfile.TemporaryDirectory() as t:
+    root=Path(t)
+    d=root/base
+    lib=d/'usr/lib/mallow'
+    lib.mkdir(parents=True)
+    for module in ('panel.py','preview.py','tasks.py','desktop.json'):
+        shutil.copyfile('apps/'+module,lib/module)
+    icon=d/'usr/share/icons/hicolor/scalable/apps/mallow-suite.svg'
+    icon.parent.mkdir(parents=True)
+    shutil.copyfile('branding/mark.svg',icon)
+    build(d,base,['python3','python3-gi','gir1.2-gtk-3.0','python3-pil','python3-cryptography','procps','util-linux','libglib2.0-bin','gsettings-desktop-schemas'],'Shared Mallow GTK tools')
+    for row in Path('apps/engines').read_text().splitlines():
+        app,*packages=row.split()
+        if app=='Notes':continue
+        name='mallow-'+app.lower()
+        d=root/name
+        cmd=d/'usr/bin'/name
+        cmd.parent.mkdir(parents=True)
+        cmd.write_text(f'#!/bin/sh\nexec /usr/bin/python3 -E -s -B "$(dirname "$0")/../lib/mallow/panel.py" {app}\n')
+        cmd.chmod(0o755)
+        desktop=d/'usr/share/applications'/(name+'.desktop')
+        desktop.parent.mkdir(parents=True)
+        desktop.write_text(f"""[Desktop Entry]
+Type=Application
+Name=Mallow {app}
+Exec={name}
+Icon=mallow-suite
+Categories=Utility;
+Terminal=false
+""")
+        if app=='Browser':
+            folder=d/'usr/lib/mallow-browser'
+            folder.mkdir(parents=True)
+            for f in ('index.html','launch.py','style.css','search.js'):
+                shutil.copyfile('apps/browser/'+f,folder/f)
+            shutil.copyfile('branding/mark.svg',folder/'mark.svg')
+            (folder/'launch.py').chmod(0o755)
+            cmd.unlink()
+            cmd.symlink_to('../lib/mallow-browser/launch.py')
+            cmd.with_name('mallow-browser-private').symlink_to('../lib/mallow-browser/launch.py')
+            desktop.write_text(desktop.read_text().replace('Exec=mallow-browser','Exec=mallow-browser %u')+"""MimeType=x-scheme-handler/http;x-scheme-handler/https;
+Actions=Private;
+[Desktop Action Private]
+Name=New private window
+Exec=mallow-browser-private
+""")
+            build(d,name,['python3','firefox-esr'],'Mallow Browser with a dedicated Firefox ESR profile')
+            continue
+        build(d,name,[f'{base} (= {version})']+[p for p in packages if p!='-'],f'Mallow {app} developer preview')

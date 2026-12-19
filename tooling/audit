@@ -1,0 +1,29 @@
+"""Report observed task calls without treating a shared handler as an app pass."""
+import collections,csv,inspect,sys,threading,unittest
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
+from apps import tasks
+counts=collections.Counter()
+file=str(root/'apps/tasks.py')
+def profile(frame,event,result):
+    if frame.f_code.co_filename==file and event=='return' and result is not None:
+        counts[frame.f_code.co_name]+=1
+suite=unittest.defaultTestLoader.discover('tests')
+threading.setprofile(profile)
+sys.setprofile(profile)
+run=unittest.TextTestRunner().run(suite)
+sys.setprofile(None)
+threading.setprofile(None)
+if not run.wasSuccessful():sys.exit(1)
+with open('status/task-audit.csv','w',newline='') as f:
+    rows=csv.writer(f,lineterminator='\n')
+    rows.writerow(['App','Task','Shared handler','Nonempty returns across all tests','Evidence boundary'])
+    for name in [x.split()[0] for x in Path('apps/engines').read_text().splitlines()]:
+        if name=='Notes':
+            rows.writerow([name,'GTK editor','notes.py','','See tests/test_apps.py'])
+        if name=='Browser':
+            rows.writerow([name,'Firefox profile and search','launch.py and search.js','','See tests/test_browser.py and tests/search.cjs'])
+        for title,fields,fn in tasks.actions.get(name,[]):
+            count=counts[fn.__name__]
+            rows.writerow([name,title,fn.__name__,count,'Legacy panel only' if name=='Browser' else ('Function returned in tests. Check actual operation and UI separately.' if count else 'No successful return observed')])

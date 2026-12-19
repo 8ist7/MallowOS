@@ -1,0 +1,42 @@
+#!/bin/bash
+# Build without root. No disks are opened for writing.
+set -euo pipefail
+umask 022
+base=https://deb.debian.org/debian/dists/trixie
+images=main/installer-amd64/current/images
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+dest=$PWD/releases/network
+mkdir -p "$dest" "$work/overlay/mallow"
+result=MallowOS-0.3.1-alpha4-net-amd64.iso
+( cd releases; sha256sum -c SHA256SUMS >/dev/null )
+cp releases/{SHA256SUMS,mallow-*_0.3.1~alpha4_all.deb} "$work/overlay/mallow/"
+cp distro/netinst/preseed.cfg "$work/overlay/"
+cp distro/netinst/install "$work/overlay/mallow/"
+cd "$work"
+fetch() { if [ -n "${MALLOW_INSTALLER_CACHE:-}" ]; then cp "$MALLOW_INSTALLER_CACHE/$2" "$3"; else curl -fsSL --retry 3 "$1" -o "$3"; fi; }
+fetch "$base/InRelease" InRelease InRelease
+sqv --keyring /usr/share/keyrings/debian-archive-keyring.gpg --cleartext --output Release InRelease
+fetch "$base/$images/SHA256SUMS" mini.sums hashes
+hash=$(awk -v name="$images/SHA256SUMS" 'length($1)==64 && $3==name {print $1}' Release)
+echo "$hash  hashes" | sha256sum -c -
+fetch "$base/$images/netboot/mini.iso" mini.iso mini.iso
+hash=$(awk '$2=="./netboot/mini.iso" {print $1}' hashes)
+echo "$hash  mini.iso" | sha256sum -c -
+xorriso -osirrox on -indev mini.iso -extract /initrd.gz original.gz -extract /boot/grub/grub.cfg grub.cfg -extract /txt.cfg txt.cfg -extract /menu.cfg menu.cfg
+chmod u+w grub.cfg txt.cfg menu.cfg
+sed -i "s/menuentry 'Install'/menuentry 'Install MallowOS alpha 4 (Internet required)'/" grub.cfg
+sed -i 's/label \^Install/label ^Install MallowOS alpha 4 (Internet required)/' txt.cfg
+sed -i 's/Debian GNU\/Linux installer menu/MallowOS network installer/' menu.cfg
+grep -q 'Install MallowOS' grub.cfg
+grep -q 'Install MallowOS' txt.cfg
+chmod 755 overlay/mallow
+chmod 644 overlay/preseed.cfg overlay/mallow/*
+( cd overlay; find . -mindepth 1 -print0 | sort -z | cpio --null -o -H newc --owner=0:0 ) > extra
+( gzip -dc original.gz; cat extra ) | gzip -n -6 > initrd.gz
+xorriso -indev mini.iso -outdev "$result" -map initrd.gz /initrd.gz -map grub.cfg /boot/grub/grub.cfg -map txt.cfg /txt.cfg -map menu.cfg /menu.cfg -boot_image any replay -commit -end
+xorriso -indev "$result" -report_el_torito plain -report_system_area plain > report
+grep -q UEFI report
+grep -q 'MBR partition.*0xef' report
+sha256sum "$result" > SHA256SUMS
+cp "$result" SHA256SUMS report "$dest/"

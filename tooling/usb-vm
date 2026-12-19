@@ -1,0 +1,13 @@
+#!/bin/bash
+# Test UEFI startup without a writable disk or network adapter.
+set -eu
+img="$PWD/releases/network/MallowOS-0.3.1-alpha4-net-amd64.iso"
+(cd releases/network && sha256sum -c SHA256SUMS)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp /usr/share/OVMF/OVMF_VARS_4M.fd "$tmp/vars.fd"
+qemu-system-x86_64 -machine q35,accel=kvm:tcg -m 2048 -smp 2 -nic none \
+ -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+ -drive if=pflash,format=raw,file="$tmp/vars.fd" -device qemu-xhci \
+ -drive if=none,id=stick,readonly=on,format=raw,file="$img" \
+ -device usb-storage,drive=stick,bootindex=1

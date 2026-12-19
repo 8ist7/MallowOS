@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+test -d /target/usr
+dest=/target/opt/mallow
+mkdir -p "$dest"
+cp /mallow/*.deb /mallow/SHA256SUMS "$dest/"
+in-target /bin/sh -ec 'cd /opt/mallow && sha256sum -c SHA256SUMS && dpkg -i ./mallow-browser_*.deb ./mallow-notes_*.deb ./mallow-welcome_*.deb'
+mkdir -p /target/etc/skel/.config
+if ! test -e /target/etc/skel/.config/mimeapps.list; then
+ printf '[Default Applications]\nx-scheme-handler/http=mallow-browser.desktop\nx-scheme-handler/https=mallow-browser.desktop\n' > /target/etc/skel/.config/mimeapps.list
+fi
+printf 'MallowOS 0.3 alpha 4 on Debian 13\n' > /target/etc/mallow-release

@@ -1,0 +1,144 @@
+{
+  "Drop": [
+    "org.kde.kdeconnect.app.desktop"
+  ],
+  "PDF": [
+    "com.github.jeromerobert.pdfarranger.desktop"
+  ],
+  "Office": [
+    "libreoffice-writer.desktop",
+    "libreoffice-calc.desktop",
+    "libreoffice-impress.desktop"
+  ],
+  "Notes": [],
+  "Mail": [
+    "org.gnome.Evolution.desktop"
+  ],
+  "Calendar": [
+    "org.gnome.Calendar.desktop"
+  ],
+  "Board": [
+    "com.github.xournalpp.xournalpp.desktop"
+  ],
+  "Convert": [
+    "fr.handbrake.ghb.desktop"
+  ],
+  "Search": [
+    "org.xfce.Catfish.desktop"
+  ],
+  "Scan": [
+    "simple-scan.desktop"
+  ],
+  "Print": [
+    "system-config-printer.desktop"
+  ],
+  "Translate": [],
+  "Studio": [
+    "org.kde.kdenlive.desktop"
+  ],
+  "Capture": [
+    "org.gnome.Screenshot.desktop"
+  ],
+  "Play": [
+    "vlc.desktop"
+  ],
+  "Music": [
+    "org.gnome.Rhythmbox3.desktop"
+  ],
+  "Photos": [
+    "org.gnome.Shotwell.desktop"
+  ],
+  "Beat": [
+    "org.hydrogenmusic.Hydrogen.desktop"
+  ],
+  "Voice": [
+    "audacity.desktop"
+  ],
+  "Cast": [
+    "org.gnome.NetworkDisplays.desktop"
+  ],
+  "Games": [
+    "org.gnome.Chess.desktop",
+    "org.gnome.Mahjongg.desktop"
+  ],
+  "Chat": [
+    "io.github.qtox.qTox.desktop"
+  ],
+  "Connect": [
+    "org.kde.kdeconnect.app.desktop"
+  ],
+  "Verify": [],
+  "Space": [
+    "org.gnome.Nautilus.desktop"
+  ],
+  "Download": [
+    "uget-gtk.desktop"
+  ],
+  "Meet": [
+    "io.github.qtox.qTox.desktop"
+  ],
+  "Remote": [
+    "org.remmina.Remmina.desktop"
+  ],
+  "Sync": [
+    "syncthing-gtk.desktop"
+  ],
+  "Browser": [
+    "firefox-esr.desktop"
+  ],
+  "Code": [
+    "geany.desktop"
+  ],
+  "Terminal": [
+    "org.gnome.Terminal.desktop"
+  ],
+  "Lab": [],
+  "DB": [
+    "sqlitebrowser.desktop"
+  ],
+  "Web": [],
+  "Auto": [
+    "actiona.desktop"
+  ],
+  "API": [],
+  "XRay": [
+    "org.gnome.SystemMonitor.desktop"
+  ],
+  "AI": [],
+  "VM": [
+    "org.gnome.Boxes.desktop"
+  ],
+  "Shield": [
+    "org.gnome.Logs.desktop"
+  ],
+  "Vault": [
+    "org.keepassxc.KeePassXC.desktop"
+  ],
+  "Undo": [
+    "org.gnome.Meld.desktop"
+  ],
+  "Fix": [
+    "org.gnome.Logs.desktop"
+  ],
+  "Backup": [
+    "org.gnome.DejaDup.desktop"
+  ],
+  "Monitor": [
+    "org.gnome.SystemMonitor.desktop"
+  ],
+  "Privacy": [
+    "org.gnome.Settings.desktop"
+  ],
+  "Store": [
+    "org.gnome.Software.desktop"
+  ],
+  "Settings": [
+    "org.gnome.Settings.desktop"
+  ],
+  "Rescue": [
+    "org.gnome.DiskUtility.desktop"
+  ],
+  "Explorer": [
+    "org.gnome.Nautilus.desktop"
+  ]
+}

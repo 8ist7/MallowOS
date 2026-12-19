@@ -1,0 +1,51 @@
+Drop kdeconnect
+PDF pdfarranger poppler-utils
+Office libreoffice-writer libreoffice-calc libreoffice-impress
+Notes -
+Mail evolution
+Calendar gnome-calendar
+Board xournalpp
+Convert handbrake ffmpeg
+Search catfish
+Scan simple-scan sane-utils
+Print system-config-printer cups-client
+Translate apertium-eng-spa apertium
+Studio kdenlive ffmpeg
+Capture gnome-screenshot
+Play vlc ffmpeg
+Music rhythmbox
+Photos shotwell
+Beat hydrogen
+Voice audacity ffmpeg
+Cast gnome-network-displays
+Games gnome-chess gnome-mahjongg
+Chat qtox
+Connect kdeconnect
+Verify -
+Space nautilus
+Download uget
+Meet qtox
+Remote remmina remmina-plugin-rdp
+Sync syncthing-gtk
+Browser firefox-esr
+Code geany
+Terminal gnome-terminal
+Lab -
+DB sqlitebrowser
+Web -
+Auto actiona
+API -
+XRay gnome-system-monitor
+AI -
+VM gnome-boxes qemu-utils
+Shield gnome-logs
+Vault keepassxc-full
+Undo meld
+Fix gnome-logs
+Backup deja-dup
+Monitor gnome-system-monitor
+Privacy gnome-control-center
+Store gnome-software
+Settings gnome-control-center
+Rescue gnome-disk-utility
+Explorer nautilus

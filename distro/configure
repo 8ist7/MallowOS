@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+lb config -d trixie -a amd64 --binary-images iso-hybrid --bootloaders "syslinux grub-efi" --archive-areas main --bootappend-live "boot=live components hostname=mallow" --iso-volume MALLOWOS --iso-publisher MallowOS --mirror-bootstrap https://deb.debian.org/debian/

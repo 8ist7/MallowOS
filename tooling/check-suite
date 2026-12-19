@@ -1,0 +1,10 @@
+#!/bin/bash
+# Use only disposable local files and the virtual SANE backend.
+set -euo pipefail
+base=$(mktemp -d)
+trap 'rm -rf "$base"' EXIT
+printf 'test\n' > "$base/dll.conf"
+export SANE_CONFIG_DIR="$base" MALLOW_TEST_SCANNER=yes
+unset WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
+make check

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gv4CWHgLRiF/TA++hwWsiVFTiM1DLJpTSLXf6OQGCfM='; style-src 'sha256-JfcH8qhWj+eer8thqhvMnmDox5GVIPnSYaum6tmcq5k='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Mallow Browser · Home</title><style>:root{font:17px system-ui;color-scheme:light dark;--ink:#302141;--bg:#faf6ff;--pane:white;--line:#ccbddd}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at bottom left,#ffb08855,transparent 64%),radial-gradient(ellipse at top right,#9678d144,transparent 60%),var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:12px;font-weight:700;padding:28px}
+main{width:min(740px,90%);margin:12vh auto 0;text-align:center}
+h1{font-size:clamp(2em,6vw,3.5em);letter-spacing:-.05em}
+form{display:flex;background:var(--pane);padding:8px;box-shadow:0 14px 38px #38204414;border:1px solid var(--line);border-radius:22px;margin:0 auto 24px}
+input,button,select{font:inherit;color:inherit;border:none;background:none;padding:14px}
+input{min-width:0;flex:1}button{background:#542d83;color:white;border-radius:15px;cursor:pointer;padding-inline:24px}
+select,a{padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--pane);color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:48px 0}
+footer{font-size:.81rem;line-height:1.9;padding-bottom:32px}
+a:hover,button:hover{box-shadow:0 0 0 2px #ab80df}
+@media(prefers-color-scheme:dark){:root{--ink:#fbf3ff;--bg:#181324;--pane:#332844;--line:#716584}}
+</style>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIyMCIgZmlsbD0iIzQyMjc2NiIvPjxwYXRoIGQ9Ik0xMyA0NFYzMGE5LjUgOS41IDAgMCAxIDE5IDB2MTQtMTRhOS41IDkuNSAwIDAgMSAxOSAwdjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmUxYjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+Cg==" alt="" width="36" height="36">Mallow Browser</header>
+<main><h1>Search the web</h1>
+<form><input id="q" autofocus required autocomplete="off" aria-label="Search or enter a website" placeholder="Search or enter a website"><button>Go ↗</button></form>
+<label>Search with <select id="engine"><option>DuckDuckGo</option><option>Google</option><option>Brave</option><option>Bing</option></select></label>
+<p id="message" role="status"></p>
+<nav><a href="https://www.wikipedia.org/">Wikipedia</a><a href="https://www.openstreetmap.org/">Maps</a><a href="https://www.debian.org/">Debian</a><a href="https://support.mozilla.org/en-US/products/firefox">Browser help</a></nav>
+<footer>Bookmark this page to return · Ctrl + D bookmarks · Ctrl + Shift + P opens a private window<br>Search terms go to your selected provider when you press Go. Your browser’s address bar has its own search settings.</footer>
+</main><script>'use strict';
+const engines = new Map([
+  ['DuckDuckGo','https://duckduckgo.com/'],
+  ['Google','https://www.google.com/search'],
+  ['Brave','https://search.brave.com/search'],
+  ['Bing','https://www.bing.com/search']
+]);
+function destination(input, provider) {
+  const text = input.trim();
+  if (!text || /[\u0000-\u001f]/.test(text)) throw Error('Enter a search or web address.');
+  const explicit = /^https?:\/\//i.test(text);
+  const domain = /^(?:localhost|(?:[\p{L}\p{M}\d-]+\.)+[\p{L}\p{M}\d-]+)(?::\d+)?(?:[/?#]\S*)?$/u.test(text);
+  if (explicit || domain) {
+    const url = new URL(explicit ? text : 'https://' + text);
+    if (url.username || url.password || /\s/.test(text)) throw Error('Use a web address without credentials or spaces.');
+    return url.href;
+  }
+  if (/^(?:javascript|data|file|about|blob|ftp|chrome|resource):/i.test(text) || /^[a-z]+:\/\//i.test(text)) throw Error('Only HTTP and HTTPS links are supported.');
+  const target = new URL(engines.get(provider));
+  target.searchParams.set('q',text);
+  return target.href;
+}
+if (typeof document === 'undefined') module.exports = destination;
+else {
+  const engine = document.querySelector('#engine');
+  try {
+    const saved = localStorage.getItem('provider');
+    if (engines.has(saved)) engine.value = saved;
+  } catch {}
+  engine.onchange = () => { try { localStorage.setItem('provider',engine.value); } catch {} };
+  document.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    try { location.assign(destination(document.querySelector('#q').value,engine.value)); }
+    catch (error) { document.querySelector('#message').textContent = error.message; }
+  };
+}
+</script></html>

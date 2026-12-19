@@ -1,0 +1,16 @@
+"""Create a portable single-file copy of the browser's search home page."""
+import base64,hashlib
+from pathlib import Path
+def encode(b):
+    return base64.b64encode(b).decode()
+def allowed(text):
+    return "'sha256-"+encode(hashlib.sha256(text.encode()).digest())+"'"
+base=Path('apps/browser')
+js=(base/'search.js').read_text()
+css=(base/'style.css').read_text()
+icon=encode(Path('branding/mark.svg').read_bytes())
+doc=(base/'index.html').read_text()
+doc=doc.replace("script-src 'self'","script-src "+allowed(js)).replace("style-src 'self'","style-src "+allowed(css)).replace("img-src 'self'","img-src data:")
+doc=doc.replace('<script src="search.js"></script>','<script>'+js+'</script>').replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>').replace('src="mark.svg"','src="data:image/svg+xml;base64,'+icon+'"')
+doc=doc.replace('Alt + Home returns here','Bookmark this page to return').replace('Firefox’s address bar','Your browser’s address bar')
+Path('releases/Mallow-Search.html').write_text(doc)

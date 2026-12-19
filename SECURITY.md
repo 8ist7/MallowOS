@@ -1,0 +1,1 @@
+Developer alpha without a security support guarantee. Apply signed Debian security updates through APT. Mallow packages require manual verified replacement. Do not submit secrets or private notes to public issues. Establish private reporting before public launch.

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mallow Browser · Home</title><link rel="stylesheet" href="style.css">
+<header><img src="mark.svg" alt="" width="36" height="36">Mallow Browser</header>
+<main><h1>Search the web</h1>
+<form><input id="q" autofocus required autocomplete="off" aria-label="Search or enter a website" placeholder="Search or enter a website"><button>Go ↗</button></form>
+<label>Search with <select id="engine"><option>DuckDuckGo</option><option>Google</option><option>Brave</option><option>Bing</option></select></label>
+<p id="message" role="status"></p>
+<nav><a href="https://www.wikipedia.org/">Wikipedia</a><a href="https://www.openstreetmap.org/">Maps</a><a href="https://www.debian.org/">Debian</a><a href="https://support.mozilla.org/en-US/products/firefox">Browser help</a></nav>
+<footer>Alt + Home returns here · Ctrl + D bookmarks · Ctrl + Shift + P opens a private window<br>Search terms go to your selected provider when you press Go. Firefox’s address bar has its own search settings.</footer>
+</main><script src="search.js"></script></html>

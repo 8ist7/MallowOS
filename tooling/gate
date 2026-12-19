@@ -1,0 +1,20 @@
+"""Reject release candidates until per-app and system evidence exists."""
+from pathlib import Path
+import json,sys
+names=[row.split()[0] for row in Path('apps/engines').read_text().splitlines()]
+if len(names)!=51 or len(set(names))!=51:
+    sys.exit('Invalid app list')
+required=('full-scope','round-trip','invalid-input','permissions','installed-desktop')
+missing=[]
+for name in names+['OS']:
+    checks=required if name!='OS' else ('live-boot','install','installed-reboot','updates','recovery','licenses','signatures')
+    for check in checks:
+        report=Path('status/evidence')/name/(check+'.json')
+        if report.is_file():
+            data=json.loads(report.read_text())
+            if data.get('passed') is True and all(data.get(k) for k in ('version','procedure','observations','reviewer')) and data['version']=='0.3.1~alpha4':
+                continue
+        missing.append((name,check))
+if missing:
+    sys.exit(f'RELEASE BLOCKED — {len(missing)} missing or failed evidence records for {len(set(x for x,_ in missing))} targets including the OS. See docs/validation.md.')
+print('Evidence files present. Independent review required before publication.')

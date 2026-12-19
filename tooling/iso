@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+[ "${MALLOW_DISPOSABLE_VM:-}" = yes ] || { echo 'Run only in a disposable Debian 13 VM. See README.md'; exit 1; }
+[ "$(dpkg --print-architecture)" = amd64 ]
+[ "$(dpkg-query -W -f='${Version}' live-build)" = '1:20250505+deb13u1' ]
+root=$PWD
+build=$(mktemp -d "$root/build.XXXXXXXX")
+echo "Build directory $build"
+cd "$build"
+sh "$root/distro/configure"
+cp "$root/distro/core" config/package-lists/mallow.list.chroot
+cp "$root/distro/installer" config/package-lists/installer.list.chroot_live
+if [ "${MALLOW_FULL_SUITE:-no}" = yes ]; then
+ cp "$root"/releases/mallow-*_0.3.1~alpha4_all.deb config/packages.chroot/
+ awk '{for (i=2;i<=NF;i++) if ($i!="-") print $i}' "$root/apps/engines" | sort -u > config/package-lists/engines.list.chroot
+else
+cp "$root"/releases/mallow-{notes,welcome,browser}_0.3.1~alpha4_all.deb config/packages.chroot/
+fi
+dpkg-query -W > host-packages.txt
+sudo lb build 2>&1 | tee build.log
+test -s live-image-amd64.hybrid.iso
+test -s live-image-amd64.packages
+xorriso -indev live-image-amd64.hybrid.iso -report_el_torito plain 2>&1 | grep UEFI
+dest="$root/releases/media"
+mkdir "$dest"
+cp live-image-amd64.hybrid.iso "$dest/MallowOS-0.3.1-alpha4-amd64.iso"
+cp live-image-amd64.packages host-packages.txt "$dest/"
+cd "$dest"
+sha256sum *.iso *.packages *.txt > SHA256SUMS
